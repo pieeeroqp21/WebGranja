@@ -37,7 +37,7 @@ export function getApiBaseUrl() {
   ) {
     return "http://localhost:10000";
   }
-  return "https://brosteria-la-granja-api.onrender.com";
+  return "https://rendergranja.onrender.com";
 }
 
 export function escapeHtml(value) {
