@@ -26,17 +26,17 @@ import { parsearItemsPedido } from "./pedidos.js";
 const sesion = obtenerSesionLocal();
 if (!sesion) {
   alert("Debes iniciar sesión con tu cuenta de Administrador.");
-  window.location.href = "/login.html";
+  window.location.href = "login.html";
 } else if (sesion.rol !== "admin") {
   alert("Acceso denegado: Esta vista es exclusiva para el Administrador.");
-  window.location.href = "/index.html";
+  window.location.href = "index.html";
 }
 
 const btnLogoutAdmin = document.querySelector("#btn-logout-admin");
 if (btnLogoutAdmin) {
   btnLogoutAdmin.onclick = () => {
     cerrarSesionLocal();
-    window.location.href = "/index.html";
+    window.location.href = "index.html";
   };
 }
 
