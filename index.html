@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brostería La Granja - Sabor y Crocancia</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff0033" />
+  <link rel="stylesheet" href="./src/css/variables.css" />
+  <link rel="stylesheet" href="./src/css/style.css" />
+</head>
+<body>
+
+  <!-- Barra Superior de Información -->
+  <div class="top-info-bar">
+    <span>📍 Jr. Real 742, Huancayo | 🕒 Horario: 4:30 PM - 11:00 PM</span>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span>📞 Delivery: (064) 234-567 | WhatsApp: +51 999 999 999</span>
+      <span id="api-status-badge" class="api-status-pill">⏳ Conectando API...</span>
+    </div>
+  </div>
+
+  <!-- Encabezado / Navegación -->
+  <header>
+    <h1>🍗 Brostería La Granja</h1>
+    <nav>
+      <a href="#menu">Carta</a>
+      <a href="#reservas">Reservar Mesa</a>
+      <a href="#opiniones">Opiniones</a>
+
+      <!-- Gestión de Sesión -->
+      <a href="login.html" id="nav-login" class="btn-login">🔑 Iniciar Sesión</a>
+      <span id="nav-user" style="display: none; font-weight: bold;"></span>
+      <button id="nav-logout" style="display: none; background: transparent; border: 1px solid #fff; color: #fff; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Salir</button>
+
+      <!-- Enlace exclusivo Administrador -->
+      <a href="admin.html" id="nav-admin" class="btn-admin">⚙ Panel Admin</a>
+
+      <button id="btn-ver-carrito" class="btn-cart">🛒 Carrito (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <!-- Banner Hero -->
+  <section class="hero">
+    <h2>El Broaster Más Crujiente de Huancayo</h2>
+    <p>Papas nativas doradas, deliciosas cremas tradicionales y la auténtica sazón de La Granja.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="hero-btn primary">Ver Nuestra Carta</a>
+      <a href="#reservas" class="hero-btn secondary">Reservar Mesa</a>
+    </div>
+  </section>
+
+  <main>
+    <!-- Contenedor Banners de Promociones en Vivo -->
+    <div id="contenedor-promos" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem;"></div>
+
+    <!-- Catálogo de Platos -->
+    <h2 id="menu" class="seccion-titulo">Nuestra Carta</h2>
+
+    <!-- Filtros por Categoría, Buscador y Ordenamiento -->
+    <div id="filtros-carta" class="barra-filtros">
+      <div class="filtros-top">
+        <div id="pills-categoria" class="pills-categoria"></div>
+        <span id="contador-menu" class="contador-menu">Cargando platos...</span>
+      </div>
+      <div class="filtros-busqueda">
+        <input type="search" id="buscar-plato" placeholder="🔍 Buscar plato, combo o ingrediente..." />
+        <select id="ordenar-plato" aria-label="Ordenar platos">
+          <option value="destacados">Orden: Destacados</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="carta-clientes" class="grid-platos">
+      <p style="grid-column: 1/-1; text-align: center; color: #777;">Cargando menú...</p>
+    </div>
+
+    <!-- Botón Mostrar Más (Límite 10 iniciales) -->
+    <div style="text-align: center; margin-top: 2rem;">
+      <button id="btn-cargar-mas" class="btn-secundario" style="display: none;">
+        👇 Ver más productos
+      </button>
+    </div>
+
+    <!-- Historial de Compras (Se activa tras iniciar sesión) -->
+    <section id="seccion-historial" class="box-seccion" style="display: none;">
+      <h3 style="margin-top: 0; color: var(--secondary, #2b2d42);">🧾 Mi Historial de Pedidos y Boletas</h3>
+      <div id="contenedor-historial">
+        <p style="color: #777;">Cargando historial de compras...</p>
+      </div>
+    </section>
+
+    <!-- Reserva de Mesas -->
+    <section id="reservas" class="box-seccion">
+      <h3 style="text-align: center; margin-top: 0; color: var(--secondary, #2b2d42);">🍽️ Reserva tu Mesa en La Granja</h3>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.92rem; margin-top: -6px;">
+        Asegura tu espacio familiar o celebración en Jr. Real 742, Huancayo.
+      </p>
+      <form id="form-reserva" style="display: flex; flex-direction: column; gap: 12px; margin-top: 1rem;">
+        <div class="grid-form-reserva">
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Nombre Completo:</label>
+            <input type="text" id="res-nombre" class="input-native" required placeholder="Ej: Lucía Mendoza" />
+          </div>
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Teléfono / WhatsApp:</label>
+            <input type="tel" id="res-telefono" class="input-native" required placeholder="987654321" />
+          </div>
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Fecha:</label>
+            <input type="date" id="res-fecha" class="input-native" required />
+          </div>
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Hora:</label>
+            <input type="time" id="res-hora" class="input-native" value="19:30" required />
+          </div>
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Personas:</label>
+            <input type="number" id="res-personas" class="input-native" min="1" max="20" value="4" required />
+          </div>
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Zona:</label>
+            <select id="res-zona" class="input-native">
+              <option value="Salón Principal">Salón Principal</option>
+              <option value="Zona Familiar">Zona Familiar</option>
+              <option value="Terraza">Terraza</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label style="font-weight: bold; display: block; margin-bottom: 4px;">Notas adicionales (Opcional):</label>
+          <input type="text" id="res-notas" class="input-native" placeholder="Ej: Cumpleaños, mesa cerca a ventana..." />
+        </div>
+        <button type="submit" style="background: var(--secondary); color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+          Confirmar Reserva de Mesa
+        </button>
+      </form>
+      <div id="reserva-confirmacion" style="display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #dcfce7; color: #166534; font-weight: 600;"></div>
+    </section>
+
+    <!-- Muro de Reseñas y Formulario Alineado -->
+    <section id="opiniones" class="box-seccion">
+      <h3 style="text-align: center; margin-top: 0; color: var(--secondary, #2b2d42);">⭐ Opiniones de Nuestros Clientes</h3>
+      <div class="grid-resenas">
+
+        <!-- Formulario Ordenado Verticalmente -->
+        <form id="form-resena" style="display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Tu Nombre:</label>
+            <input type="text" id="resena-nombre" class="input-native" required placeholder="Ej: Carlos Rojas" />
+          </div>
+
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Calificación:</label>
+            <select id="resena-estrellas" class="input-native">
+              <option value="5">⭐⭐⭐⭐⭐ (Excelente)</option>
+              <option value="4">⭐⭐⭐⭐ (Muy Bueno)</option>
+              <option value="3">⭐⭐⭐ (Bueno)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-weight: bold; display: block; margin-bottom: 4px;">Comentario:</label>
+            <textarea id="resena-comentario" class="input-native" required rows="3" placeholder="¿Qué tal estuvo el pollo y la atención?" style="resize: vertical;"></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" style="background: var(--primary, #d90429); color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+            Publicar Opinión
+          </button>
+        </form>
+
+        <!-- Contenedor Reseñas -->
+        <div id="contenedor-resenas" style="max-height: 320px; overflow-y: auto; padding-right: 5px;">
+          <p style="color: #777;">Cargando opiniones...</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detalle del Plato -->
+  <div id="modal-detalle" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="btn-cerrar-detalle" class="modal-close" aria-label="Cerrar">&times;</button>
+      <img id="detalle-img" src="" alt="Detalle plato" />
+      <div style="padding: 1.4rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <small id="detalle-categoria" style="color: var(--primary); font-weight: 800; text-transform: uppercase;"></small>
+          <small id="detalle-codigo" style="color: var(--text-muted); font-weight: 700;"></small>
+        </div>
+        <h3 id="detalle-nombre" style="margin: 6px 0; font-size: 1.35rem;"></h3>
+        <p id="detalle-porcion" style="margin: 0 0 8px; font-size: 0.88rem; font-weight: 700; color: var(--secondary);"></p>
+        <p id="detalle-descripcion" style="margin: 0 0 14px; font-size: 0.92rem; color: var(--text-muted);"></p>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #eee; padding-top:12px;">
+          <div>
+            <span id="detalle-precio" style="color: var(--primary); font-size: 1.35rem; font-weight: 900;"></span>
+            <div id="detalle-stock" style="font-size: 0.8rem; color: #166534; font-weight: 700;"></div>
+          </div>
+          <button id="btn-agregar-desde-detalle" class="btn-pedir">+ Agregar al Carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrito Lateral Desplegable -->
+  <aside id="drawer-carrito">
+    <div class="drawer-header">
+      <h3 style="margin: 0;">🛒 Tu Pedido</h3>
+      <button id="btn-cerrar-carrito" style="background:transparent; border:none; color:#fff; font-size:1.4rem; cursor:pointer;">&times;</button>
+    </div>
+    <div id="cart-items" class="drawer-items">
+      <p style="text-align: center; color: #888;">Tu carrito está vacío.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="checkout-box">
+        <label>Cupón de Descuento:</label>
+        <div class="cupon-row">
+          <input type="text" id="input-cupon" placeholder="Ej: GRANJA10" />
+          <button type="button" id="btn-aplicar-cupon">Aplicar</button>
+        </div>
+        <small id="cupon-feedback" style="display:none; font-weight:600;"></small>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label>Entrega:</label>
+            <select id="checkout-entrega">
+              <option value="Delivery">Delivery</option>
+              <option value="Recojo en tienda">Recojo en tienda</option>
+            </select>
+          </div>
+          <div>
+            <label>Pago:</label>
+            <select id="checkout-pago">
+              <option value="Yape / Plin">Yape / Plin</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Tarjeta">Tarjeta</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="wrap-direccion">
+          <label>Dirección de Entrega:</label>
+          <input type="text" id="checkout-direccion" placeholder="Av. Giráldez 450, Huancayo" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label>Teléfono:</label>
+            <input type="tel" id="checkout-telefono" placeholder="987654321" />
+          </div>
+          <div>
+            <label>DNI (Opcional):</label>
+            <input type="text" id="checkout-dni" maxlength="11" placeholder="71245890" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-descuento-row" class="drawer-total" style="display:none; font-size:0.9rem; color:#166534;">
+        <span>Descuento cupón:</span>
+        <span id="cart-descuento">- S/ 0.00</span>
+      </div>
+      <div class="drawer-total">
+        <span>Total a Pagar:</span>
+        <span id="cart-total" style="color: var(--primary, #d90429); font-size: 1.2rem;">S/ 0.00</span>
+      </div>
+      <button id="btn-finalizar-pedido" class="btn-submit" style="width:100%; background: var(--primary, #d90429); color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+        Emitir Boleta y Pagar
+      </button>
+    </div>
+  </aside>
+
+  <!-- Pie de Página -->
+  <footer style="background: #1e1e24; color: #888; text-align: center; padding: 1.5rem; margin-top: 3rem; font-size: 0.85rem;">
+    &copy; 2026 Brostería La Granja · Jr. Real 742, Huancayo · Todos los derechos reservados.
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

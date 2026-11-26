@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración - Brostería La Granja</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="./src/css/admin.css" />
+</head>
+<body>
+
+  <header>
+    <h2>⚙ Brostería La Granja - Administración</h2>
+    <div class="header-actions">
+      <span id="admin-health-badge" class="status-pill">⏳ Verificando API...</span>
+      <a href="index.html">← Ver Carta Clientes</a>
+      <button id="btn-logout-admin" class="btn-logout-admin">Salir</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- RESUMEN KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <small>Platos en Carta</small>
+        <strong id="kpi-platos">0</strong>
+      </div>
+      <div class="kpi-card">
+        <small>Pedidos Registrados</small>
+        <strong id="kpi-pedidos">0</strong>
+      </div>
+      <div class="kpi-card">
+        <small>Ingresos Totales</small>
+        <strong id="kpi-ingresos" style="color: #2b9348;">S/ 0.00</strong>
+      </div>
+      <div class="kpi-card">
+        <small>Reservas de Mesa</small>
+        <strong id="kpi-reservas" style="color: #e65100;">0</strong>
+      </div>
+    </div>
+
+    <!-- 1. GESTIÓN DE PLATOS -->
+    <div class="bloque-crud">
+      <h3 style="color: #d90429;">🍗 1. Gestión de Platos (CRUD Completo)</h3>
+      <div class="grid-dos">
+        <form id="form-producto">
+          <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+            <div>
+              <label>Código:</label>
+              <input type="text" id="codigo" placeholder="GRJ-015" required />
+            </div>
+            <div>
+              <label>Nombre del plato:</label>
+              <input type="text" id="nombre" placeholder="Ej: 1/4 Pollo Broaster" required />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>Categoría:</label>
+              <select id="categoria" required>
+                <option value="Broaster">Broaster</option>
+                <option value="Alitas">Alitas</option>
+                <option value="Salchipapas">Salchipapas</option>
+                <option value="Combos">Combos</option>
+                <option value="Bebidas">Bebidas</option>
+              </select>
+            </div>
+            <div>
+              <label>Porción / Presentación:</label>
+              <input type="text" id="porcion" placeholder="1/4 Pollo + Papas + Ensalada" />
+            </div>
+          </div>
+
+          <div class="grid-inline">
+            <div>
+              <label>Precio (S/):</label>
+              <input type="number" step="0.10" min="0" id="precio" placeholder="18.00" required />
+            </div>
+            <div>
+              <label>Stock:</label>
+              <input type="number" min="0" id="stock" value="25" required />
+            </div>
+            <div>
+              <label>Descuento (%):</label>
+              <input type="number" min="0" max="90" id="descuento" value="0" />
+            </div>
+          </div>
+
+          <label>URL de Imagen:</label>
+          <input type="text" id="imagen" placeholder="https://..." required />
+
+          <label>Descripción:</label>
+          <textarea id="descripcion" rows="2" placeholder="Papas fritas, ensalada y cremas..."></textarea>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-guardar-plato" class="btn-primary">Guardar en la Carta</button>
+            <button type="button" id="btn-cancelar-edicion" class="btn-cancelar" style="display: none;">Cancelar</button>
+          </div>
+        </form>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <h4 style="margin: 0; color: #555;">Platos Registrados</h4>
+            <input type="search" id="admin-buscar-plato" placeholder="Filtrar..." style="max-width:190px; padding:6px 10px;" />
+          </div>
+          <div id="lista-admin" class="scroll-lista">
+            <p style="color: #777;">Cargando platos...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. GESTIÓN DE PROMOCIONES -->
+    <div class="bloque-crud">
+      <h3 style="color: #e65100;">🔥 2. Gestión de Promociones y Cupones</h3>
+      <div class="grid-dos">
+        <form id="form-promo">
+          <label>Título de la promoción:</label>
+          <input type="text" id="promo-titulo" placeholder="Ej: Martes 2x1 en Alitas" required />
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label>Código Cupón (Opcional):</label>
+              <input type="text" id="promo-cupon" placeholder="EJ: ALITAS15" />
+            </div>
+            <div>
+              <label>Descuento (%):</label>
+              <input type="number" id="promo-descuento" min="0" max="90" value="10" />
+            </div>
+          </div>
+
+          <label>Vigencia:</label>
+          <input type="text" id="promo-vigencia" placeholder="Válido por compras web" />
+
+          <label>Detalle / Beneficio:</label>
+          <textarea id="promo-detalle" rows="2" placeholder="Ej: Válido pidiendo por la web" required></textarea>
+
+          <button type="submit" class="btn-primary" style="background: #e65100; margin-top: 14px;">Guardar Promoción</button>
+        </form>
+
+        <div>
+          <h4 style="margin-top: 0; color: #555;">Promociones Activas</h4>
+          <div id="lista-promos" class="scroll-lista">
+            <p style="color: #777;">Cargando promociones...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. RESEÑAS -->
+    <div class="bloque-crud">
+      <h3 style="color: #2b2d42;">⭐ 3. Opiniones y Reseñas de Clientes</h3>
+      <div id="lista-resenas">
+        <p style="color: #777;">Cargando opiniones...</p>
+      </div>
+    </div>
+
+    <!-- 4. BANDEJA GENERAL DE VENTAS -->
+    <div class="bloque-crud">
+      <h3 style="color: #2b9348;">🧾 4. Bandeja General de Pedidos y Ventas</h3>
+      <div id="lista-pedidos-admin">
+        <p style="color: #777;">Cargando historial de pedidos...</p>
+      </div>
+    </div>
+
+    <!-- 5. RESERVAS DE MESAS -->
+    <div class="bloque-crud">
+      <h3 style="color: #0f766e;">🍽️ 5. Gestión de Reservas de Mesas</h3>
+      <div id="lista-reservas-admin">
+        <p style="color: #777;">Cargando reservas...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./src/js/admin.js"></script>
+</body>
+</html>

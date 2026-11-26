@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión - Brostería La Granja</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 1rem; }
+    .card { background: #fff; padding: 2.2rem; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #d90429; text-align: center; font-weight: 800; }
+    label { font-weight: 700; font-size: 0.9rem; display: block; margin-top: 1rem; color: #333; }
+    input { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ced4da; border-radius: 6px; font-size: 0.95rem; }
+    button.btn-submit { width: 100%; padding: 12px; background: #d90429; color: #fff; border: none; border-radius: 6px; font-weight: bold; margin-top: 1.5rem; cursor: pointer; font-size: 1rem; }
+    button.btn-submit:disabled { opacity: 0.7; cursor: wait; }
+    .feedback { display: none; margin-top: 12px; padding: 10px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-size: 0.85rem; font-weight: 600; text-align: center; }
+    .demo-box { margin-top: 1.4rem; padding: 0.9rem; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; font-size: 0.8rem; color: #475569; }
+    .demo-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .demo-btn { flex: 1; padding: 7px 8px; background: #1f2029; color: #fff; border: none; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .demo-btn.admin { background: #d90429; }
+    .toggle { text-align: center; margin-top: 1.2rem; font-size: 0.9rem; }
+    .toggle a { color: #d90429; font-weight: bold; text-decoration: none; }
+    .volver { display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>🍗 Iniciar Sesión</h2>
+
+    <form id="form-login">
+      <div>
+        <label>Correo Electrónico:</label>
+        <input type="email" id="login-email" placeholder="usuario@correo.com" required />
+      </div>
+
+      <div>
+        <label>Contraseña:</label>
+        <input type="password" id="login-password" placeholder="••••••••" required />
+      </div>
+
+      <div id="auth-feedback" class="feedback"></div>
+
+      <button type="submit" id="btn-login" class="btn-submit">Ingresar</button>
+    </form>
+
+    <div class="demo-box">
+      <strong>Cuentas Demo (API .NET + SQLite):</strong>
+      <div class="demo-actions">
+        <button type="button" class="demo-btn" data-demo-email="cliente@lagranja.pe" data-demo-password="cliente123">👤 Demo Cliente</button>
+        <button type="button" class="demo-btn admin" data-demo-email="admin@lagranja.pe" data-demo-password="admin123">⚙ Demo Admin</button>
+      </div>
+    </div>
+
+    <div class="toggle">
+      <span>¿No tienes cuenta?</span>
+      <a href="registro.html">Regístrate aquí</a>
+    </div>
+
+    <a href="index.html" class="volver">← Volver a la carta</a>
+  </div>
+
+  <script type="module" src="./src/js/auth.js"></script>
+</body>
+</html>

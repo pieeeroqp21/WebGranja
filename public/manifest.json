@@ -1,0 +1,16 @@
+{
+  "name": "Brostería La Granja",
+  "short_name": "La Granja",
+  "description": "Carta digital, delivery, reservas y boletas electrónicas de Brostería La Granja en Huancayo.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#ff0033",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
